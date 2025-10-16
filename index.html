@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Slider</title>
+    <link rel="stylesheet" href="css/all.min.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+        .slider-container {
+          max-width: 900px;
+          width: 100%;
+          position: relative;
+          background-color: white;
+          border-radius: 20px;
+          overflow: hidden;
+          .slider-wrapper {
+            height: 500px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            .slide {
+              width: 100%;
+              height: 100%;
+              position: absolute;
+              display: flex;
+              flex-direction: column;
+              justify-content: center;
+              align-items: center;
+              opacity: 0;
+              transition: opacity 0.6s ease-in-out;
+              img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+              }
+              .info {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: linear-gradient(
+                  to top,
+                  rgba(0, 0, 0, 0.8),
+                  transparent
+                );
+                color: white;
+                padding: 30px;
+                transform: translateY(100%);
+                transition: transform 0.6s ease-in-out;
+                h4 {
+                  font-size: 30px;
+                  margin-bottom: 10px;
+                }
+              }
+              &.active {
+                opacity: 1;
+                .info {
+                  transform: translateY(0%);
+                }
+              }
+            }
+            .slide-left-icon,
+            .slide-right-icon {
+              position: absolute;
+              top: 50%;
+              transform: translateY(-50%);
+              width: 50px;
+              height: 50px;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              border-radius: 50%;
+              font-size: 16px;
+              background-color: rgba(255, 255, 255, 0.699);
+              cursor: pointer;
+              transition: all 0.3s ease;
+              z-index: 10;
+              box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            }
+            .slide-left-icon {
+              left: 20px;
+            }
+            .slide-right-icon {
+              right: 20px;
+            }
+            .slide-left-icon:hover,
+            .slide-right-icon:hover {
+              background-color: white;
+              transform: translateY(-50%) scale(1.1);
+            }
+            .dots-container {
+              position: absolute;
+              left: 50%;
+              bottom: 20px;
+              transform: translateX(-50%);
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              gap: 10px;
+              button {
+                width: 13px;
+                height: 13px;
+                border-radius: 50%;
+                background-color: rgba(255, 255, 255, 0.479);
+                border: none;
+                cursor: pointer;
+                &:focus {
+                  outline: none;
+                }
+                &.active {
+                  width: 15px;
+                  height: 15px;
+                  background-color: white;
+                }
+              }
+            }
+          }
+        }
+      }
+    </style>
+    <body>
+      <div class="slider-container">
+        <div class="slider-wrapper">
+          <div class="slide active">
+            <img
+              src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=800&fit=crop"
+              alt=""
+            />
+            <div class="info">
+              <h4>Mountain Adventure</h4>
+              <p>Explore the breathtaking beauty of mountain peaks</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&h=800&fit=crop"
+              alt=""
+            />
+            <div class="info">
+              <h4>Tropical Paradise</h4>
+              <p>Relax on pristine beaches with crystal clear waters</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img
+              src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&h=800&fit=crop"
+              alt=""
+            />
+            <div class="info">
+              <h4>Urban Exploration</h4>
+              <p>Discover the vibrant energy of city life</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img
+              src="https://images.unsplash.com/photo-1511497584788-876760111969?w=1200&h=800&fit=crop"
+              alt=""
+            />
+            <div class="info">
+              <h4>Forest Serenity</h4>
+              <p>Find peace in nature's green embrace</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img
+              src="https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=1200&h=800&fit=crop"
+              alt=""
+            />
+            <div class="info">
+              <h4>Desert Dreams</h4>
+              <p>Witness stunning sunsets across endless dunes</p>
+            </div>
+          </div>
+          <div class="slide-left-icon" onclick="changeSlide(-1)">
+            <i class="fa-solid fa-chevron-left"></i>
+          </div>
+          <div class="slide-right-icon" onclick="changeSlide(1)">
+            <i class="fa-solid fa-chevron-right"></i>
+          </div>
+          <div class="dots-container"></div>
+        </div>
+      </div>
+      <script>
+        const slides = document.querySelectorAll(".slider-wrapper .slide");
+        const dotsContainer = document.querySelector(".dots-container");
+        let currentSlide = 0;
+
+        slides.forEach((_, i) => {
+          const dot = document.createElement("button");
+          dot.className = "dot" + (i === 0 ? " active" : "");
+          dot.addEventListener("click", () => goToSlide(i));
+          dotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll(".dots-container .dot");
+
+        function showSlide(n) {
+          slides.forEach((slide) => slide.classList.remove("active"));
+          dots.forEach((dot) => dot.classList.remove("active"));
+
+          if (n >= slides.length) currentSlide = 0;
+          if (n < 0) currentSlide = slides.length - 1;
+
+          slides[currentSlide].classList.add("active");
+          dots[currentSlide].classList.add("active");
+        }
+
+        function changeSlide(direction) {
+          currentSlide += direction;
+          showSlide(currentSlide);
+        }
+
+        function goToSlide(n) {
+          currentSlide = n;
+          showSlide(currentSlide);
+        }
+
+        let moveSlides = setInterval(() => {
+          changeSlide(1);
+        }, 5000);
+
+        document
+          .querySelector(".slider-container")
+          .addEventListener("mouseenter", () => {
+            clearInterval(moveSlides);
+          });
+
+        document
+          .querySelector(".slider-container")
+          .addEventListener("mouseleave", () => {
+            moveSlides = setInterval(() => {
+              changeSlide(1);
+            }, 5000);
+          });
+
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft") changeSlide(-1)
+            if (e.key === "ArrowRight") changeSlide(1)
+          })
+      </script>
+    </body>
+  </head>
+</html>
